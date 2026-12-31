@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>Son Sürpriz ✨</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      overflow: hidden;
+      font-family: 'Georgia', serif;
+      /* İhtişamlı yılbaşı / gece gökyüzü geçişli arka plan */
+      background: radial-gradient(circle at top, #2c1654, #140a29 55%, #070312 100%);
+      color: #fff;
+      position: relative;
+    }
+
+    /* Parlayan yıldız / ışıltı katmanı */
+    .yildizlar {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .yildiz {
+      position: absolute;
+      background: #fff;
+      border-radius: 50%;
+      animation: parla var(--sure) ease-in-out infinite;
+    }
+
+    @keyframes parla {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.3); }
+    }
+
+    /* Ana cam efektli ihtişamlı kart */
+    .final-kart {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 215, 0, 0.4);
+      border-radius: 25px;
+      padding: 35px 40px;
+      max-width: 560px;
+      width: 90%;
+      text-align: center;
+      box-shadow: 0 0 40px rgba(255, 215, 0, 0.18), 0 20px 50px rgba(0, 0, 0, 0.6);
+      animation: acilis 1.2s ease;
+    }
+
+    @keyframes acilis {
+      from { opacity: 0; transform: scale(0.92) translateY(20px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Ortalanmış çerçeveli fotoğraf */
+    .foto-cerceve {
+      width: 240px;
+      height: 240px;
+      margin: 0 auto 25px;
+      border-radius: 20px;
+      padding: 6px;
+      background: linear-gradient(135deg, #ffd700, #ff758c, #a18cd1);
+      box-shadow: 0 10px 30px rgba(255, 117, 140, 0.4);
+    }
+
+    .foto-cerceve img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 15px;
+      display: block;
+    }
+
+    /* Daktilo yazısı */
+    .daktilo-alani {
+      font-family: 'Courier New', monospace;
+      font-size: 1.15rem;
+      line-height: 1.7;
+      color: #ffe6eb;
+      text-shadow: 0 0 10px rgba(255, 182, 193, 0.6);
+      min-height: 95px;
+    }
+
+    .imlec {
+      color: #ffd700;
+      animation: yanipSon 0.7s infinite;
+      font-weight: bold;
+    }
+
+    @keyframes yanipSon {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    /* Başa dön butonu */
+    .geri-btn {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 10px 24px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      color: #ffd700;
+      border: 1px solid rgba(255, 215, 0, 0.5);
+      transition: all 0.3s ease;
+    }
+
+    .geri-btn:hover {
+      background: rgba(255, 215, 0, 0.15);
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Arka plan yıldızları -->
+  <div class="yildizlar" id="yildizAlani"></div>
+
+  <!-- İhtişamlı Final Kartı -->
+  <div class="final-kart">
+    <div class="foto-cerceve">
+      <!-- Kendi fotoğrafının yolunu buraya yaz -->
+      <img src="sonfoto.jpeg" alt="Final Fotoğrafı">
+    </div>
+
+    <div class="daktilo-alani">
+      <span id="finalYazi"></span><span class="imlec">|</span>
+    </div>
+
+    <a href="nil.html" class="geri-btn">← Başa Dön</a>
+  </div>
+
+  <script>
+    // 1. Daktilo efekti
+    const metin = "ahahahaha salak, demek buraya kadar geldin <3 yeteneklerim bu kadardı :D nice yılbaşlarında görüşmek üzere cicegim";
+    const yaziKutusu = document.getElementById("finalYazi");
+    let i = 0;
+
+    function yaz() {
+      if (i < metin.length) {
+        yaziKutusu.textContent += metin.charAt(i);
+        i++;
+        setTimeout(yaz, 65);
+      }
+    }
+    setTimeout(yaz, 600);
+
+    // 2. Arka plana rastgele parlayan yıldızlar ekle
+    const yildizAlani = document.getElementById("yildizAlani");
+    for (let j = 0; j < 70; j++) {
+      const y = document.createElement("div");
+      y.className = "yildiz";
+      const boyut = 1 + Math.random() * 3;
+      y.style.width = boyut + "px";
+      y.style.height = boyut + "px";
+      y.style.left = Math.random() * 100 + "%";
+      y.style.top = Math.random() * 100 + "%";
+      y.style.setProperty("--sure", (1.5 + Math.random() * 3) + "s");
+      yildizAlani.appendChild(y);
+    }
+  </script>
+</body>
+</html>
