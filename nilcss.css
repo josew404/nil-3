@@ -179,3 +179,43 @@ body {
   font-weight: bold;
   margin-left: 10px;
 }
+/* Telefon ve küçük ekranlar için otomatik düzenleme */
+* {
+  box-sizing: border-box;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 16px;
+    text-align: center;
+  }
+
+  h1, h2 {
+    font-size: 1.6rem;
+    line-height: 1.3;
+  }
+
+  p {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  button, a {
+    width: auto;
+    max-width: 100%;
+    font-size: 1rem;
+    padding: 12px 24px;
+  }
+
+  .card, .container, .box, .frame {
+    width: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    padding: 16px;
+  }
+}
