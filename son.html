@@ -13,11 +13,13 @@
 
     body {
       min-height: 100vh;
+      min-height: 100dvh;
+      padding: 20px 14px;
       display: flex;
       justify-content: center;
       align-items: center;
       flex-direction: column;
-      overflow: hidden;
+      overflow-x: hidden;
       font-family: 'Georgia', serif;
       /* İhtişamlı yılbaşı / gece gökyüzü geçişli arka plan */
       background: radial-gradient(circle at top, #2c1654, #140a29 55%, #070312 100%);
@@ -56,7 +58,7 @@
       border-radius: 25px;
       padding: 35px 40px;
       max-width: 560px;
-      width: 90%;
+      width: 100%;
       text-align: center;
       box-shadow: 0 0 40px rgba(255, 215, 0, 0.18), 0 20px 50px rgba(0, 0, 0, 0.6);
       animation: acilis 1.2s ease;
@@ -94,6 +96,7 @@
       color: #ffe6eb;
       text-shadow: 0 0 10px rgba(255, 182, 193, 0.6);
       min-height: 95px;
+      word-wrap: break-word;
     }
 
     .imlec {
@@ -123,6 +126,34 @@
     .geri-btn:hover {
       background: rgba(255, 215, 0, 0.15);
       transform: scale(1.05);
+    }
+
+    /* Telefon ekranlarına özel düzenleme */
+    @media (max-width: 600px) {
+      .final-kart {
+        padding: 26px 20px;
+        border-radius: 20px;
+      }
+
+      .foto-cerceve {
+        width: 190px;
+        height: 190px;
+        margin-bottom: 20px;
+        border-radius: 18px;
+      }
+
+      .daktilo-alani {
+        font-size: 0.98rem;
+        line-height: 1.6;
+        min-height: 110px;
+      }
+
+      .geri-btn {
+        display: block;
+        width: 100%;
+        padding: 12px 20px;
+        margin-top: 20px;
+      }
     }
   </style>
 </head>
